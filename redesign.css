@@ -136,7 +136,7 @@ html.portal-motion .reveal.show{opacity:1;transform:none}
 .pt-index-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);margin-top:64px;padding-top:18px;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--sub)}
 .pt-workflow{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
 .pt-workflow span,.pt-workflow b{padding:10px 14px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.22);color:#d4d4d8;font-size:12px;font-weight:500}
-.pt-workflow b{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.12);color:#a7f3d0}
+.pt-workflow b{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.12);color:#6EE7B7}
 .pt-workflow i{font-style:normal;color:#71717a}
 .pt-info-stat{margin:48px 0 0;display:flex;align-items:baseline;gap:16px}
 .pt-info-stat strong{font-size:clamp(48px,6vw,84px);font-weight:600;letter-spacing:-.05em;line-height:1}
