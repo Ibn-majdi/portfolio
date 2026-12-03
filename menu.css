@@ -20,7 +20,7 @@
 
 /* the old pill bar is gone: the header only holds the logo chip and the orb */
 header{position:fixed;z-index:70;top:0;left:0;right:0;width:auto;height:0;transform:none;pointer-events:none}
-.gm-logo-chip{position:fixed;top:var(--gm-top,20px);inset-inline-start:var(--gm-edge-x,16px);height:var(--gm-d,56px);padding:0 20px;display:flex;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(10,10,12,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);pointer-events:auto;box-shadow:0 10px 40px #0004}
+.gm-logo-chip{position:fixed;top:var(--gm-top,20px);inset-inline-start:var(--gm-edge-x,16px);height:var(--gm-d,56px);padding:0 20px;display:flex;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(10,10,12,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);pointer-events:auto;box-shadow:0 10px 40px #0004}
 .gm-logo-chip .logo{margin:0;font-size:21px;font-weight:700;letter-spacing:-.1em;color:#fff;font-family:Inter,Arial,sans-serif}
 .gm-logo-chip .logo span{color:var(--accent)}
 .gm-logo-chip .logo:focus-visible{outline:2px solid rgba(255,255,255,.45);outline-offset:6px;border-radius:6px}
