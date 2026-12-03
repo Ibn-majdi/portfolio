@@ -1,8 +1,8 @@
 /* ============================================================
-   PORTAL — record-label layout, Ibn Majdi identity (v1.1)
+   PORTAL — record-label layout, Ibn Majdi identity (v1.2)
    Identity is unchanged: black/zinc/white + mint #34D399,
    Inter 600 headlines, IBM Plex Sans Arabic, rounded cards,
-   999px pills, fine grain, restrained motion.
+   999px pills, no grain overlay, restrained motion.
    The spec's non-identity palette and fonts are
    NEVER used; accents are mint #34D399 + emerald #047857.
    All motion uses cubic-bezier(.16,1,.3,1).
@@ -323,4 +323,59 @@ html.portal-motion .reveal.show{opacity:1;transform:none}
   .pt-duo{opacity:.3}
   .pt-hero .pt-title h1{letter-spacing:-.075em}
   .pt-card{transition:none}
+}
+
+/* ============================================================
+   CINEMATIC HERO (homepage) — showreel video background
+   Identity colours only: #000, white, zinc greys, mint #34D399.
+   Desktop: muted looping showreel. Mobile / reduced motion /
+   data saver: the poster image only.
+   ============================================================ */
+
+.cine-hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff;isolation:isolate}
+.cine-poster,.cine-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cine-poster{object-position:50% 27%;z-index:0}
+.cine-video{z-index:1;opacity:0;transition:opacity .6s var(--ease)}
+.cine-video.is-playing{opacity:1}
+.cine-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.40) 0%,rgba(0,0,0,.12) 38%,rgba(0,0,0,.30) 62%,rgba(0,0,0,.70) 100%)}
+.cine-copy{position:absolute;z-index:3;inset-inline-start:max(32px,calc((100vw - 1400px)/2));bottom:118px;max-width:760px}
+.cine-eyebrow{margin:0 0 20px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.cine-title{margin:0;font-size:clamp(58px,9vw,132px);font-weight:600;line-height:.92;letter-spacing:-.065em;color:#fff;white-space:nowrap}
+.cine-title span{color:var(--accent)}
+.cine-line{margin:22px 0 0;font-size:clamp(18px,1.8vw,24px);font-weight:500;line-height:1.35;letter-spacing:-.02em;color:#f4f4f5}
+.cine-line em{font-style:normal;color:var(--accent)}
+.cine-meta{margin:16px 0 0;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--sub)}
+.cine-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.pill.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.pill.ghost b{background:#fff;color:#000;font-size:8px}
+.pill.ghost:hover{border-color:#fff}
+.cine-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(32px,calc((100vw - 1400px)/2));border-top:1px solid rgba(255,255,255,.12);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--sub)}
+.cine-now{display:flex;align-items:center;gap:10px;min-width:0}
+.cine-now i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.cine-now span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.cine-scroll{display:inline-flex;align-items:center;gap:8px;transition:color .3s var(--ease)}
+.cine-scroll:hover{color:#fff}
+.cine-scroll b{font-weight:400;font-size:13px;letter-spacing:0}
+[dir="rtl"] .cine-title,[dir="rtl"] .cine-line,[dir="rtl"] .cine-eyebrow,[dir="rtl"] .cine-meta,[dir="rtl"] .cine-bar{letter-spacing:0}
+[dir="rtl"] .cine-title{line-height:1.15}
+.cine-reel{border:0;padding:0;background:#000;border-radius:28px;width:min(1100px,calc(100vw - 32px));overflow:hidden;color:#fff}
+.cine-reel::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(12px)}
+.cine-reel video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.cine-reel-close{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font-size:15px;cursor:pointer}
+.cine-reel-close:focus-visible,.pill.ghost:focus-visible,.cine-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@media(max-width:850px){
+  .cine-video{display:none}
+  .cine-copy{inset-inline:24px;bottom:108px;text-align:center;max-width:none}
+  .cine-actions{justify-content:center}
+  .cine-title{font-size:clamp(46px,13vw,96px)}
+  .cine-bar{padding:18px 24px}
+}
+@media(max-width:540px){
+  .cine-copy{bottom:96px}
+  .cine-meta{font-size:9px;letter-spacing:.12em}
+  [dir="rtl"] .cine-meta{letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .cine-video{transition:none}
 }
