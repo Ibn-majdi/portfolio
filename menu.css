@@ -1,0 +1,97 @@
+/* ============================================================
+   GLOW MENU — a lit orb that grows into the navigation card.
+   Adapted from the "glass menu (Glow)" build prompt to the
+   Ibn Majdi identity v1.2: black / #18181B card, white ink,
+   mint #34D399 as the only light (restrained, no grain, no
+   neon glow), Inter 600 / IBM Plex Sans Arabic, 28px card radius.
+   All motion is driven by menu.js (one rAF loop, no library).
+   Geometry inside the card is in card units (520 wide);
+   --s is px per unit, written by menu.js.
+   ============================================================ */
+
+:root{
+  --gm-card:#18181b;
+  --gm-edge:52 211 153;    /* #34D399 mint */
+  --gm-hot:167 243 208;    /* #A7F3D0 mint tone */
+  --gm-deep:4 120 87;      /* #047857 emerald */
+  --gm-ink:#ffffff;
+  --gm-ink-rgb:255,255,255;
+}
+
+/* the old pill bar is gone: the header only holds the logo chip and the orb */
+header{position:fixed;z-index:70;top:0;left:0;right:0;width:auto;height:0;transform:none;pointer-events:none}
+.gm-logo-chip{position:fixed;top:var(--gm-top,20px);inset-inline-start:var(--gm-edge-x,16px);height:var(--gm-d,56px);padding:0 20px;display:flex;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(10,10,12,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);pointer-events:auto;box-shadow:0 10px 40px #0004}
+.gm-logo-chip .logo{margin:0;font-size:21px;font-weight:700;letter-spacing:-.1em;color:#fff;font-family:Inter,Arial,sans-serif}
+.gm-logo-chip .logo span{color:var(--accent)}
+.gm-logo-chip .logo:focus-visible{outline:2px solid rgba(255,255,255,.45);outline-offset:6px;border-radius:6px}
+
+.gm{position:fixed;inset:0;pointer-events:none;font-family:Inter,Arial,sans-serif;--s:1px}
+[dir="rtl"] .gm{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+.gm-scrim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+.gm-scrim.on{pointer-events:auto}
+
+/* bloom under the card's foot (mint, faint) */
+.gm-halo{position:fixed;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--gm-edge) / .12),transparent);opacity:0;will-change:transform,opacity}
+
+/* the orb / card: one button */
+.gm-sheet{--lit:.75;--rim:rgba(52,211,153,.35);position:fixed;left:0;top:0;width:56px;height:56px;border-radius:28px;background:var(--gm-card);overflow:hidden;isolation:isolate;pointer-events:auto;border:0;padding:0;cursor:pointer;appearance:none;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 40px #0005}
+.gm-sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:
+  radial-gradient(78% 60% at 50% 40%,rgba(24,24,27,.96) 0%,rgba(24,24,27,.6) 60%,transparent 88%),
+  radial-gradient(80% 50% at -6% 74%,rgb(var(--gm-edge) / calc(.07 * var(--lit))),transparent 60%),
+  radial-gradient(80% 50% at 106% 74%,rgb(var(--gm-edge) / calc(.07 * var(--lit))),transparent 60%),
+  radial-gradient(120% 52% at 50% 111%,rgb(var(--gm-hot) / calc(.26 * var(--lit))) 0%,rgb(var(--gm-edge) / calc(.22 * var(--lit))) 22%,rgb(var(--gm-deep) / calc(.2 * var(--lit))) 40%,transparent 60%),
+  var(--gm-card)}
+.gm-sheet::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 40%,var(--rim) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.gm-sheet:focus-visible{outline:2px solid rgba(255,255,255,.45);outline-offset:6px}
+
+/* burger lines -> separators */
+.gm-line{--a:.85;position:fixed;left:0;top:0;width:20px;height:2px;border-radius:2px;background:rgba(var(--gm-ink-rgb),var(--a));pointer-events:none;transform-origin:0 0}
+
+/* card content, laid out in card units */
+.gm-content{position:fixed;left:0;top:0;width:calc(520 * var(--s));height:calc(var(--gm-h,640) * var(--s));pointer-events:none}
+.gm-close{position:absolute;inset-inline-end:calc(20 * var(--s));top:calc(16 * var(--s));width:calc(72 * var(--s));height:calc(72 * var(--s));border-radius:50%;border:0;background:none;cursor:pointer;pointer-events:auto;appearance:none}
+.gm-close:focus-visible{outline:2px solid rgba(255,255,255,.45)}
+.gm-item{--blur:6;--rise:12;position:absolute;inset-inline-start:calc(56 * var(--s));top:calc(var(--y) * var(--s));height:calc(110 * var(--s));display:flex;align-items:center;font-size:calc(54 * var(--s));font-weight:600;letter-spacing:-.04em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.55);opacity:0;filter:blur(calc(var(--blur) * var(--s)));transform:translateY(calc(var(--rise) * var(--s)));transform-origin:0 50%;pointer-events:auto;text-decoration:none}
+[dir="rtl"] .gm-item{letter-spacing:0;transform-origin:100% 50%}
+.gm-item[data-in]{filter:none;transform:none}
+.gm-item:focus{outline:none}
+.gm-item:focus-visible::after{content:"";position:absolute;inset:calc(24 * var(--s)) calc(-12 * var(--s));border:2px solid rgba(255,255,255,.45);border-radius:calc(22 * var(--s))}
+.gm-num{--a:.45;position:absolute;inset-inline-end:calc(58 * var(--s));top:calc(var(--y) * var(--s));font-family:Inter,Arial,sans-serif;font-size:calc(14 * var(--s));font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:rgba(var(--gm-ink-rgb),var(--a));opacity:0}
+.gm-filament{position:absolute;inset-inline-start:calc(30 * var(--s));top:calc(var(--y,153) * var(--s));width:calc(2 * var(--s));height:calc(44 * var(--s));border-radius:var(--s);background:var(--accent);opacity:0}
+
+/* foot: social, language, contact */
+.gm-foot{position:absolute;inset-inline:calc(40 * var(--s));top:calc(var(--gm-foot,560) * var(--s));height:calc(64 * var(--s));display:flex;align-items:center;gap:calc(10 * var(--s));border-top:1px solid rgba(255,255,255,.10);padding-top:calc(16 * var(--s));opacity:0;pointer-events:auto}
+.gm-foot .social-mini{display:flex;gap:calc(8 * var(--s))}
+.gm-foot .social-mini a{width:calc(30 * var(--s));height:calc(30 * var(--s));min-width:26px;min-height:26px;border:1px solid rgba(255,255,255,.14);border-radius:50%;display:grid;place-items:center;color:#d4d4d8;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.gm-foot .social-mini a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.gm-foot .social-mini svg{width:12px;height:12px;fill:currentColor;display:block}
+.gm-foot .gm-lang{margin-inline-start:auto;font-size:12px;font-weight:600;color:#d4d4d8;padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px}
+.gm-foot .gm-lang:hover{color:#fff}
+.gm-foot .pill{padding:9px 10px 9px 14px;font-size:12px;white-space:nowrap;flex-shrink:0}
+.gm-foot .gm-lang{white-space:nowrap;flex-shrink:0}
+.gm-foot a:focus-visible{outline:2px solid rgba(255,255,255,.45);outline-offset:3px}
+
+/* the lens: a white selector disc over the numbers */
+.gm-lens{position:fixed;left:0;top:0;width:calc(520 * var(--s));height:calc(var(--gm-h,640) * var(--s));overflow:visible;pointer-events:none}
+.gm-lens .g{opacity:0}
+.gm-lens .num{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600}
+.gm-lens .body{filter:drop-shadow(0 0 8px rgba(255,255,255,.25))}
+.gm-lens .hair{fill:#18181b}
+.gm-lens .rim{fill:none;stroke-width:1.2px}
+
+/* the close cross */
+.gm-cross{position:fixed;left:0;top:0;width:0;height:2px;border-radius:2px;background:#fff;opacity:0;pointer-events:none;transform-origin:50% 50%}
+
+@media(max-width:850px){
+  .gm-foot{gap:6px}
+  .gm-foot .social-mini{gap:5px}
+  .gm-foot .social-mini a{min-width:24px;min-height:24px;width:24px;height:24px}
+  .gm-foot .gm-lang{padding:6px 9px;font-size:11px}
+  .gm-foot .pill{padding:7px 8px 7px 11px;font-size:11px}
+  .gm-foot .pill b{width:18px;height:18px}
+  .gm-logo-chip{padding:0 16px}
+  .gm-logo-chip .logo{font-size:19px}
+}
+
+/* the old global `nav` pill styles must not touch the card's <nav> */
+nav.gm-content{display:block;gap:0;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
